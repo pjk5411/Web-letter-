@@ -2,8 +2,7 @@
 <style>
 *{margin:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{background:radial-gradient(ellipse at 50% 40%,#3a2c22,#171008 75%);height:100svh;overflow:hidden;font-family:Georgia,'Noto Serif KR',serif;color:#3d2c1e}
-#rotate{position:fixed;inset:0;display:none;place-items:center;color:#f3e5cf;text-align:center;padding:24px;z-index:50;font-size:20px;line-height:1.7;word-break:keep-all}
-@media (orientation:portrait){#rotate{display:grid}#stage{display:none}}
+#rotate{position:fixed;inset:0;display:none;background:radial-gradient(ellipse at 50% 40%,#3a2c22,#171008 75%);place-items:center;color:#f3e5cf;text-align:center;padding:24px;z-index:50;font-size:20px;line-height:1.7;word-break:keep-all}
 #stage{height:100svh;display:grid;place-items:center;padding:2vmin}
 #book{position:relative;width:min(96vw,calc(96svh*1.6));aspect-ratio:1.6;perspective:2400px;filter:drop-shadow(0 30px 50px rgba(0,0,0,.65))}
 .spread{position:absolute;inset:0;display:flex;border-radius:10px;overflow:hidden;background:#fdf6e9}
@@ -26,6 +25,10 @@ p{font-size:clamp(14px,2.7vmin,25px);line-height:1.85;text-wrap:pretty}
 #musicBtn{right:14px} #fsBtn{left:14px}
 .nav{position:fixed;top:50%;transform:translateY(-50%);z-index:20;width:46px;height:46px;border-radius:50%;border:1px solid #c9a86a;background:rgba(255,248,235,.9);font-size:20px;cursor:pointer;color:#5a3d1e}
 #prev{left:10px} #next{right:10px}
+@media (orientation:portrait){
+#rotate{display:grid;z-index:999}
+#stage,#book,#cover,.nav,.btn{display:none !important;visibility:hidden !important}
+}
 </style></head><body>
 <div id="rotate">서영아, 폰을 가로로 돌려봐<br>책 펼쳐서 한 장씩 넘겨보는 거다</div>
 <div id="stage"><div id="book">
