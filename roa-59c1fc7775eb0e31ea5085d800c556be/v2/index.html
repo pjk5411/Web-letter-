@@ -64,7 +64,7 @@ h1{font-family:'Noto Serif KR',serif;font-weight:900;font-size:clamp(84px,26vw,1
 #words p span{opacity:.14;transition:opacity .25s}
 
 /* 종이비행기 여행 */
-#journey{height:780vh;height:780svh;z-index:1}
+#journey{height:780vh;height:780svh;z-index:1;margin:clamp(180px,48vw,300px) 0 clamp(150px,40vw,260px)}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;padding:62px 18px 128px}
 .head{position:relative;height:166px;flex:none;text-align:center;text-shadow:0 1px 3px #0b3d7099,0 2px 16px #0b3d7099}
 .txt{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
@@ -126,12 +126,12 @@ h1{font-family:'Noto Serif KR',serif;font-weight:900;font-size:clamp(84px,26vw,1
 .spark{position:fixed;width:8px;height:8px;border-radius:50%;background:#ffd66b;box-shadow:0 0 10px #ffd66b;pointer-events:none;z-index:150;animation:sp .9s ease-out forwards}
 @keyframes sp{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
 
-@media (max-height:720px){
+@media (max-height:680px){
   .stage{padding-top:56px}
   .head{height:142px}
   .txt{gap:3px}
-  .txt h2{font-size:25px}
-  .txt p{font-size:15px;line-height:1.45}
+  .txt h2{font-size:27px}
+  .txt p{font-size:16px;line-height:1.45}
   .air{height:40px}
 }
 </style>
