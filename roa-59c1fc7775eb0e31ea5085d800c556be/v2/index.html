@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>로아의 첫돌 — 하늘 초대장</title>
 <style>
@@ -13,7 +13,7 @@ body{font-family:'Pretendard Variable',Pretendard,sans-serif;background:#4a92da;
 html{scroll-snap-type:y proximity}
 .snap{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-section{position:relative}
+section{position:relative;overflow-x:clip}
 .serif{font-family:'Noto Serif KR',serif}
 .kicker{font-size:11px;font-weight:700;letter-spacing:.34em;text-align:center}
 #hero .kicker{text-shadow:0 1px 4px #0b3d70aa}
@@ -48,9 +48,9 @@ h1{font-family:'Noto Serif KR',serif;font-weight:900;font-size:clamp(84px,26vw,1
 /* 구름 경계 */
 .cloudEdge{position:absolute;left:0;right:0;bottom:100%;height:0;pointer-events:none;z-index:0}
 .cloudEdge img{position:absolute;max-width:none}
-.cloudEdge img:nth-child(1){width:92vw;left:-24vw;bottom:-70px}
-.cloudEdge img:nth-child(2){width:100vw;left:34vw;bottom:-84px}
-.cloudEdge img:nth-child(3){width:76vw;left:16vw;bottom:-92px}
+.cloudEdge img:nth-child(1){width:70vw;left:0;bottom:-70px}
+.cloudEdge img:nth-child(2){width:74vw;left:26vw;bottom:-84px}
+.cloudEdge img:nth-child(3){width:70vw;left:15vw;bottom:-92px}
 .cloudEdge.under{bottom:auto;top:100%}
 .cloudEdge.under img:nth-child(1){bottom:auto;top:-46px}
 .cloudEdge.under img:nth-child(2){bottom:auto;top:-58px}
@@ -363,9 +363,14 @@ addEventListener('keydown',e=>{if(!viewer.classList.contains('open'))return;if(e
 
 /* 스크롤에 맞춰 움직이기 */
 const sections=['hero','words','journey','album','invite'].map(id=>$('#'+id)),links=$$('#dock a[data-s]');
+function fall(t){
+  const span=innerHeight+360;
+  clouds.forEach(c=>{const y=(c.y*span+scrollY*c.sp+t*.012*(.6+c.sp*2))%span-180;c.im.style.transform=`translate3d(0,${y}px,0)`});
+}
+function drift(t){fall(t);requestAnimationFrame(drift)}
+requestAnimationFrame(drift);
 function frame(){
   const H=innerHeight;
-  clouds.forEach(c=>{const span=H+360,y=(((c.y*span-scrollY*c.sp)%span)+span)%span-180;c.im.style.transform=`translate3d(0,${y}px,0)`});
   const r=wt.getBoundingClientRect(),n=clamp((H*.9-r.top)/(r.height+H*.2))*words.length;
   words.forEach((w,i)=>w.style.opacity=clamp(n-i,.14,1));
   drawJourney();
@@ -411,5 +416,6 @@ addEventListener('pointerdown',e=>{if(e.target.closest('#viewer,#dock,#openBtn')
 placeSnaps();frame();
 addEventListener('load',frame);
 </script>
+<script>if(location.search.includes('dbg'))addEventListener('load',()=>setTimeout(()=>{document.documentElement.style.overflow='visible';document.body.style.overflow='visible';document.title='W '+document.documentElement.scrollWidth+' / '+document.documentElement.clientWidth},1500));</script>
 </body>
 </html>
