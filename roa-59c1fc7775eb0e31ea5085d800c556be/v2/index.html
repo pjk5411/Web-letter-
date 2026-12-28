@@ -532,7 +532,7 @@ function play(){
 }
 function replay(){
   if(state!=='done')return;
-  state='idle';letter.classList.remove('show');scene.classList.remove('fly');ctx.clearRect(0,0,G.W,G.H);dust=[];
+  state='idle';letter.style.transition='none';letter.classList.remove('show');letter.offsetWidth;letter.style.transition='';scene.classList.remove('fly');ctx.clearRect(0,0,G.W,G.H);dust=[];
   frameScene();setTimeout(play,500);
 }
 function frameScene(){
@@ -548,6 +548,7 @@ cert.addEventListener('click',()=>{if(state==='idle'){frameScene();play()}else r
 cert.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cert.click()}});
 $('#again').addEventListener('click',()=>{if(state==='idle'){frameScene();play()}else replay()});
 addEventListener('resize',()=>{layout()});
+if(location.search.includes('fx=')){state='done';scene.classList.add('fly');fontsReady().then(()=>{layout();makeDust();render(T_END+.35);letter.style.cssText+=';visibility:visible;opacity:.5;transition:none'})}
 
 /* 반짝이 */
 addEventListener('pointerdown',e=>{if(e.target.closest('#viewer,#dock,#openBtn'))return;for(let i=0;i<10;i++){const s=document.createElement('i');s.className='spark';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';s.style.setProperty('--x',(Math.random()-.5)*150+'px');s.style.setProperty('--y',(Math.random()-.7)*150+'px');document.body.append(s);setTimeout(()=>s.remove(),900)}});
