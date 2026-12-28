@@ -407,7 +407,7 @@ function rng(seed){return()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>
 function layout(){
   const W=scene.clientWidth;if(!W||(G&&G.W===W))return;
   const IH=W*4/3,pad=Math.max(64,310-.575*IH),H=pad+IH,dpr=Math.min(devicePixelRatio||1,2);
-  cert.style.marginTop=pad+'px';
+  scene.style.paddingTop=pad+'px';
   paper.width=Math.round(W*dpr);paper.height=Math.round(H*dpr);paper.style.width=W+'px';paper.style.height=H+'px';
   ctx.setTransform(dpr,0,0,dpr,0,0);
   const sheet={x:5,y:4,w:W-10,h:pad+.572*IH-4};
