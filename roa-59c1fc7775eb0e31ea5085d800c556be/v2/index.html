@@ -502,7 +502,7 @@ function drawDust(t,fade){
     const e=out(u),w=(1-e)*Math.sin(u*9+g.a)*15;
     ctx.globalAlpha=Math.min(1,u*2.4)*fade;
     ctx.fillStyle=u<.72?SAND[i%4]:g.c;
-    ctx.fillRect(mix(g.sx,g.x,e)+w*.4,mix(g.sy,g.y,e)+w,g.s*sc,g.s*sc);
+    ctx.fillRect(mix(g.sx,g.x,e)+w*.4-g.s*sc/2,mix(g.sy,g.y,e)+w-g.s*sc/2,g.s*sc,g.s*sc);
   });
   ctx.restore();
 }
@@ -548,7 +548,6 @@ cert.addEventListener('click',()=>{if(state==='idle'){frameScene();play()}else r
 cert.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cert.click()}});
 $('#again').addEventListener('click',()=>{if(state==='idle'){frameScene();play()}else replay()});
 addEventListener('resize',()=>{layout()});
-if(location.search.includes('fx=')){state='done';scene.classList.add('fly');fontsReady().then(()=>{layout();makeDust();render(T_END+.35);letter.style.cssText+=';visibility:visible;opacity:.5;transition:none'})}
 
 /* 반짝이 */
 addEventListener('pointerdown',e=>{if(e.target.closest('#viewer,#dock,#openBtn'))return;for(let i=0;i<10;i++){const s=document.createElement('i');s.className='spark';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';s.style.setProperty('--x',(Math.random()-.5)*150+'px');s.style.setProperty('--y',(Math.random()-.7)*150+'px');document.body.append(s);setTimeout(()=>s.remove(),900)}});
