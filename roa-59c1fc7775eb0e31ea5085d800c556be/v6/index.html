@@ -18,6 +18,7 @@ body{font-family:'Noto Sans KR',sans-serif;word-break:keep-all;overflow-x:hidden
 #dock{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:100;display:flex;align-items:center;gap:2px;padding:5px;border-radius:99px;background:var(--dock,#fffffff2);color:var(--dockink,#3a2f2a);box-shadow:0 8px 28px #0003;transition:opacity .4s;white-space:nowrap}
 #dock.off{opacity:0;pointer-events:none}
 #dock button,#dock a{min-width:48px;height:46px;padding:0 13px;border-radius:99px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:inherit;text-decoration:none}
+#dock .ar{font-size:30px;line-height:1;min-width:54px;padding:0 0 5px;background:#8882}
 #dock .go{background:var(--go,#3a2f2a);color:var(--goink,#fff)}
 #dock .no{min-width:52px;text-align:center;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
 #viewer{position:fixed;inset:0;z-index:180;display:none;align-items:center;justify-content:center;background:#0d0a08f5}
@@ -96,9 +97,9 @@ a.m{display:inline-block;padding:16px 32px;border-radius:99px;background:#ffd9a0
 </div>
 <div id="intro" role="button" tabindex="0" aria-label="영화표를 뜯고 상영 시작"><div class="tk"><div class="p1"><img src="../v2/img/p0.webp" alt=""><h1 class="se">로아, 더 무비</h1><div class="r"><span>2027. 2. 6 (토)<br>오후 1시 20분</span><span>박해윤통영해물<br>광안점</span></div></div><div class="p2">표 뜯고 입장하기 ♪</div></div></div>
 <div id="lead"><b class="se">3</b></div>
-<nav id="dock" class="off" style="--dock:#1d1613ee;--dockink:#f7efe2;--go:#ffd9a0;--goink:#241409"><button id="mBtn">♪ 켜기</button><button id="toInv">초대장 보기</button><a class="go" href="https://map.naver.com/p/search/%EB%B0%95%ED%95%B4%EC%9C%A4%ED%86%B5%EC%98%81%ED%95%B4%EB%AC%BC%EA%B4%91%EC%95%88%EC%A0%90">길찾기</a></nav>
+<nav id="dock" class="off" style="--dock:#1d1613ee;--dockink:#f7efe2;--go:#ffd9a0;--goink:#241409"><button id="mBtn">♪ 켜기</button><button id="prev" class="ar" aria-label="이전 장면">‹</button><button id="next" class="ar" aria-label="다음 장면">›</button><button id="toInv">초대장</button><a class="go" href="https://map.naver.com/p/search/%EB%B0%95%ED%95%B4%EC%9C%A4%ED%86%B5%EC%98%81%ED%95%B4%EB%AC%BC%EA%B4%91%EC%95%88%EC%A0%90">길찾기</a></nav>
 <div class="sr"><h1>로아의 첫돌에 초대합니다</h1><p>2027년 2월 6일 토요일 오후 1시 20분, 박해윤통영해물광안점. 로아의 첫돌에 가족 여러분을 초대합니다. 소중한 걸음마의 시작을 따뜻한 마음으로 함께해 주세요. 엄마 · 아빠 드림</p></div>
 <div id="viewer" role="dialog" aria-label="사진 크게 보기"><img alt=""><button id="vC" aria-label="닫기">✕</button><button id="vP" aria-label="이전 사진">‹</button><button id="vN" aria-label="다음 사진">›</button></div>
 <audio id="music" preload="auto" loop src="../v2/music.mp3"></audio>
-<script src="app.js"></script>
+<script src="app.js?2"></script>
 </body></html>

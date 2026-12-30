@@ -10,7 +10,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Noto+Serif+KR:wght@600;900&display=swap');
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Pretendard Variable',Pretendard,sans-serif;background:#4a92da;color:#fff;overflow-x:hidden;overflow-x:clip;word-break:keep-all;-webkit-tap-highlight-color:transparent}
-html{scroll-snap-type:y proximity}
 .snap{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 section{position:relative;overflow-x:clip}
@@ -389,7 +388,37 @@ const air=$('.air'),trail=$('#trail'),plane=$('#plane'),trailRect=$('#trailRect'
 const dots=cards.map((_,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',`사진 ${k+1}`);b.innerHTML='<i></i>';b.onclick=()=>goStop(k);$('#dots').append(b);return b});
 const jTop=()=>journey.getBoundingClientRect().top+scrollY;
 const jLen=()=>journey.offsetHeight-stage.offsetHeight;
-function goStop(k){scrollTo({top:jTop()+jLen()*clamp(k,0,N-1)/(N-1),behavior:'smooth'})}
+function goStop(k){glide(jStop(clamp(k,0,N-1)))}
+/* 사진 구간: 한 번 밀면 딱 한 장 (위아래 글 구간은 보통 스크롤) */
+const jStop=k=>Math.round(jTop()+jLen()*k/(N-1));
+let goal=null,gRaf=0,busy=0,hold=0,lastY=scrollY,tt=null,lastWheel=0,wheelLock=0;
+function glide(b,ms=800){
+  cancelAnimationFrame(gRaf);b=Math.round(clamp(b,0,document.documentElement.scrollHeight-innerHeight));const a=scrollY,st=performance.now();goal=b;busy=st+500;
+  if(CALM){scrollTo(0,b);lastY=b;goal=null;return}
+  (function step(n){const u=clamp((n-st)/ms),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;scrollTo(0,Math.round(a+(b-a)*e));if(u<1)gRaf=requestAnimationFrame(step);else{goal=null;lastY=b}})(st);
+}
+const inZone=()=>scrollY>=jStop(0)-3&&scrollY<=jStop(N-1)+3;
+const viewing=()=>$('#viewer').classList.contains('open')||!started;
+/* 사진 구간 안에서, 그 방향에 사진이 더 있을 때만 직접 처리 */
+const mine=d=>goal!==null||hold||(inZone()&&(d>0?scrollY<jStop(N-1)-3:scrollY>jStop(0)+3));
+function turn(d){if(performance.now()<busy||hold)return;const y=goal!==null?goal:scrollY,k=Math.round((y-jTop())/jLen()*(N-1))+d;if(k>=0&&k<N)glide(jStop(k))}
+addEventListener('touchstart',e=>{tt=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY,own:null,d:0}:null},{passive:true});
+addEventListener('touchmove',e=>{
+  if(!tt||viewing()||e.touches.length>1)return;const x=tt.x-e.touches[0].clientX,y=tt.y-e.touches[0].clientY,side=Math.abs(x)>Math.abs(y);
+  if(tt.own===null){if(Math.hypot(x,y)<4){if(mine(1)&&mine(-1)&&e.cancelable)e.preventDefault();return}tt.own=mine(side?x:y)}
+  if(tt.own){if(e.cancelable)e.preventDefault();tt.d=side?x:y}
+},{passive:false});
+addEventListener('touchend',()=>{if(tt&&tt.own&&Math.abs(tt.d)>22)turn(Math.sign(tt.d));tt=null});
+addEventListener('touchcancel',()=>{tt=null});
+addEventListener('wheel',e=>{if(e.ctrlKey||viewing())return;const n=performance.now(),quiet=n-lastWheel>160;lastWheel=n;if(!mine(e.deltaY)&&n>wheelLock)return;e.preventDefault();if(quiet&&n>wheelLock&&Math.abs(e.deltaY)>3){wheelLock=n+500;turn(Math.sign(e.deltaY))}},{passive:false});
+addEventListener('keydown',e=>{if(viewing()||e.target.closest('button,a,[role=button]'))return;const d={ArrowDown:1,ArrowRight:1,PageDown:1,' ':1,ArrowUp:-1,ArrowLeft:-1,PageUp:-1}[e.key];if(d&&mine(d)){e.preventDefault();turn(d)}});
+/* 바깥에서 세게 밀고 들어와도 첫 사진(또는 마지막 사진)에서 멈춤 */
+addEventListener('scroll',()=>{
+  if(goal!==null||hold)return;const y=scrollY,a=jStop(0),b=jStop(N-1);let stop=null;
+  if(lastY<a-3&&y>a+3)stop=a;else if(lastY>b+3&&y<b-3)stop=b;else if(lastY>=a-3&&lastY<a+4&&y>a+4)stop=a;else if(lastY<=b+3&&lastY>b-4&&y<b-4)stop=b;
+  if(stop===null){lastY=y;return}
+  hold=1;const el=document.documentElement;el.style.overflowY='hidden';scrollTo(0,stop);lastY=stop;setTimeout(()=>{el.style.overflowY='';scrollTo(0,stop);lastY=stop;hold=0},90);
+},{passive:true});
 let cur=0;const whoosh=$$('.whoosh');
 const airY=(x,w,h)=>h/2+Math.sin(x/w*Math.PI*5)*h*.24;
 let trailW=0;
@@ -415,9 +444,6 @@ function drawJourney(){
   plane.setAttribute('transform',`translate(${x} ${y}) rotate(${a})`);
   trailRect.setAttribute('width',Math.max(0,x-20));
 }
-let sx=0,sy=0;
-stage.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
-stage.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4)goStop(cur+(dx<0?1:-1))},{passive:true});
 
 /* 가족 앨범 */
 const shots=$$('.shot'),viewer=$('#viewer'),vImg=$('#vImg');
@@ -522,7 +548,7 @@ function frame(){
 let ticking=false;
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{ticking=false;frame()})}},{passive:true});
 addEventListener('resize',()=>{sizeFx();flyPath();placeSnaps();frame()});
-$$('#dock a[data-s]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(a.dataset.s==='invite'){frameScene();return}const s=$('#'+a.dataset.s);scrollTo({top:s.getBoundingClientRect().top+scrollY,behavior:'smooth'})}));
+$$('#dock a[data-s]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();if(a.dataset.s==='invite'){frameScene();return}const s=$('#'+a.dataset.s);glide(s.getBoundingClientRect().top+scrollY,1100)}));
 
 /* 마지막 장: 상장 흰 면 → 구겨진 종이 → 펼쳐짐 → 모래 글씨 */
 const scene=$('#scene'),type=$('#type'),cert=$('#cert'),certImg=$('#cert img'),paper=$('#paper'),letter=$('#letter'),ctx=paper.getContext('2d');
@@ -685,7 +711,7 @@ function replay(){
 }
 function frameScene(){
   const b=scene.getBoundingClientRect(),gap=clamp((innerHeight-80-b.height)/2,6,60);
-  scrollTo({top:b.top+scrollY-gap,behavior:'smooth'});
+  glide(b.top+scrollY-gap,1100);
 }
 const seenPart=()=>{const b=scene.getBoundingClientRect();return(Math.min(b.bottom,innerHeight)-Math.max(b.top,0))/Math.min(b.height,innerHeight)};
 function watchScene(){
