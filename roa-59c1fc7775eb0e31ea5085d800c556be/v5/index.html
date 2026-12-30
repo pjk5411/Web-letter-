@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>로아의 첫돌 — 로아 갤러리</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Noto+Sans+KR:wght@500;700&family=Noto+Serif+KR:wght@600;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+body{font-family:'Noto Sans KR',sans-serif;word-break:keep-all;overflow-x:hidden;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#intro{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity .9s,visibility 0s .9s}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+#dock{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:100;display:flex;align-items:center;gap:2px;padding:5px;border-radius:99px;background:var(--dock,#fffffff2);color:var(--dockink,#3a2f2a);box-shadow:0 8px 28px #0003;transition:opacity .4s;white-space:nowrap}
+#dock.off{opacity:0;pointer-events:none}
+#dock button,#dock a{min-width:48px;height:46px;padding:0 13px;border-radius:99px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:inherit;text-decoration:none}
+#dock .go{background:var(--go,#3a2f2a);color:var(--goink,#fff)}
+#dock .no{min-width:52px;text-align:center;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+#viewer{position:fixed;inset:0;z-index:180;display:none;align-items:center;justify-content:center;background:#0d0a08f5}
+#viewer.open{display:flex}#viewer img{max-width:100%;max-height:calc(100% - 140px)}
+#viewer button{position:absolute;width:52px;height:52px;border-radius:50%;background:#ffffff26;color:#fff;font-size:24px}
+#vC{top:14px;right:14px}#vP{bottom:22px;left:22px}#vN{bottom:22px;right:22px}
+:focus-visible{outline:3px solid #ffb648;outline-offset:3px}
+
+body{background:#efe4da;color:var(--ink,#2b211d);--ink:#2b211d}
+#bg{position:fixed;inset:0;z-index:-1;background:#efe4da}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+#track i{display:block;height:100vh;height:100svh}
+#cap{position:fixed;left:24px;right:24px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 74px);pointer-events:none;color:var(--ink);transition:color .5s}
+#cap div{position:absolute;left:0;right:0;bottom:0;opacity:0;transform:translateY(18px);transition:opacity .35s,transform .6s cubic-bezier(.16,1,.3,1)}
+#cap div.on{opacity:1;transform:none}
+#cap h2{font-family:'Noto Serif KR',serif;font-weight:900;font-size:clamp(30px,8.6vw,64px);line-height:1.2;letter-spacing:-.02em}
+#cap p{margin-top:6px;font-size:clamp(16px,4.3vw,21px);line-height:1.5;font-weight:500}
+#ttl{position:fixed;inset:0;display:flex;flex-direction:column;gap:26px;padding:26px 24px;pointer-events:none;color:var(--ink)}
+#ttl .n{font-family:'Noto Serif KR',serif;font-weight:900;font-size:min(46vw,38vh);line-height:.98;letter-spacing:-.06em;margin-left:-.04em}
+#ttl p{font-size:17px;font-weight:700;line-height:1.55}
+@media (min-width:900px){#cap{right:auto;width:36vw;bottom:34vh}#ttl .n{font-size:38vh}}
+#intro{background:none;justify-content:flex-end;padding-bottom:max(40px,7vh)}
+#intro b{padding:17px 34px;border-radius:99px;background:#2b211d;color:#fff;font-size:18px}
+#inv{position:relative;z-index:2;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:70px 24px 120px;color:#fff6ea;max-width:760px;margin:0 auto}
+#inv .d{font-weight:700;font-size:16px;color:#ffc98f}
+#inv h2{font-family:'Noto Serif KR',serif;font-weight:900;font-size:clamp(50px,15.5vw,120px);line-height:1.1;letter-spacing:-.03em;margin:10px 0 26px}
+#inv dl{border-top:1px solid #ffffff55}#inv dl div{display:flex;gap:18px;padding:15px 0;border-bottom:1px solid #ffffff33;font-size:clamp(17px,4.6vw,21px);font-weight:700}#inv dt{width:46px;flex:none;color:#ffc98f}
+#inv p{margin:24px 0;font-size:17px;line-height:1.75}
+#inv a.m{align-self:flex-start;padding:16px 30px;border-radius:99px;background:#ffc98f;color:#2b1a14;text-decoration:none;font-weight:700;font-size:17px}
+#inv small{margin-top:26px;font-size:12px;color:#ffffffb0;line-height:1.6}
+
+</style></head><body>
+<div id="bg"></div>
+<div id="ttl"><div class="n">로<br>아</div><p>로아전, 첫 번째 생일 특별전<br>작가 로아 · 후원 엄마, 아빠, 로희 언니</p></div>
+<canvas id="gl" role="img" aria-label="스크롤하면 앞으로 걸어가며 보는 로아 사진 전시"></canvas>
+<div id="cap"></div><div id="track"></div>
+<section id="inv"><div class="d" id="dd"></div><h2>실물은<br>돌잔치에서<br>공개합니다</h2><dl><div><dt>언제</dt><dd>2027년 2월 6일 토요일<br>오후 1시 20분</dd></div><div><dt>어디</dt><dd>박해윤통영해물광안점</dd></div></dl><p>로아의 첫돌에 가족 여러분을 초대합니다.<br>관람료는 로아를 보고 웃어 주시는 걸로 충분해요.<br><b>엄마 · 아빠 드림</b></p><a class="m" href="https://map.naver.com/p/search/%EB%B0%95%ED%95%B4%EC%9C%A4%ED%86%B5%EC%98%81%ED%95%B4%EB%AC%BC%EA%B4%91%EC%95%88%EC%A0%90">네이버지도 길 찾기</a><small>Music: “Gymnopedie No 1” Kevin MacLeod (incompetech.com) · CC BY 4.0</small></section>
+<div id="intro" role="button" tabindex="0"><b>전시 입장하기 ♪</b></div>
+<nav id="dock" class="off"><button id="mBtn">♪ 켜기</button><button id="prev" aria-label="이전 작품">‹</button><span class="no" id="no"></span><button id="next" aria-label="다음 작품">›</button><a class="go" href="https://map.naver.com/p/search/%EB%B0%95%ED%95%B4%EC%9C%A4%ED%86%B5%EC%98%81%ED%95%B4%EB%AC%BC%EA%B4%91%EC%95%88%EC%A0%90">길찾기</a></nav>
+<div class="sr"><h1>로아의 첫돌에 초대합니다</h1><p>2027년 2월 6일 토요일 오후 1시 20분, 박해윤통영해물광안점. 로아의 첫돌에 가족 여러분을 초대합니다. 소중한 걸음마의 시작을 따뜻한 마음으로 함께해 주세요. 엄마 · 아빠 드림</p></div>
+<div id="viewer" role="dialog" aria-label="사진 크게 보기"><img alt=""><button id="vC" aria-label="닫기">✕</button><button id="vP" aria-label="이전 사진">‹</button><button id="vN" aria-label="다음 사진">›</button></div>
+<audio id="music" preload="auto" loop src="../v2/music.mp3"></audio>
+<script src="app.js"></script>
+</body></html>
